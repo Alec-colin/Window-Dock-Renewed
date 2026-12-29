@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Recognize the published 1.0.0 DLL during upgrades and removal. Unrecognized builds remain protected.
+- Link directly to the repository and issue forms from the About section.
+
 ## [1.0.0](https://github.com/Alec-colin/Window-Dock-Renewed/releases/tag/Release) · 2026-12-29
 
 First public release for Windows x64, tested with OBS Studio 32.0.4 and 33.0.3.
