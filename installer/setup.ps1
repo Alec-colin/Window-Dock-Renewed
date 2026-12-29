@@ -75,9 +75,10 @@ function Assert-SafePath([string]$Path) {
     }
 }
 # Only replace or remove the current file and known previous Window Dock builds.
-# Include the initial 1.0.0 build so repackaging does not break upgrades.
 $known=@(
     $hash
+    # Published 1.0.0 window-dock-next.dll, independent of the ZIP metadata.
+    'B51FC549376292DA600588476F7F6B582AAD33E39F735C538E2E0DFBB171073A'
     '6A8EAF4BF6AF541F29F5244DB594235287929B991942B0D2EDCF05797F4D841B'
     '6CF3054F2F23F6EFC62B5184597D4C19AFD68A5F8652A3A20D234E7F445A2ECE'
     '7D86187985D5F509474C470D0D0ACD8009E3CE05D3616AED3C64470C3FF7F588'

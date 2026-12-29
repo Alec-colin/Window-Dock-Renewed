@@ -1158,7 +1158,11 @@ class Manager final : public QDialog {
         const auto color =
             links->palette().color(QPalette::WindowText).lightness() > 128 ? "#92c7ff" : "#175fa5";
         links->setText(
-            QString("<a style='color:%1' href='https://github.com/Alec-colin'>Alec-colin on GitHub</a>"
+            QString("<a style='color:%1' href='https://github.com/Alec-colin/Window-Dock-Renewed'>"
+                    "Project on GitHub</a>"
+                    " &nbsp; · &nbsp; <a style='color:%1' "
+                    "href='https://github.com/Alec-colin/Window-Dock-Renewed/issues/new/choose'>"
+                    "Report an issue</a>"
                     " &nbsp; · &nbsp; <a style='color:%1' "
                     "href='https://github.com/OVERKLOC/window-dock'>Original Window Dock by OVERKLOC</a>")
                 .arg(color));

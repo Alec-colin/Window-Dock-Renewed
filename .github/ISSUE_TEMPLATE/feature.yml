@@ -1,0 +1,21 @@
+name: Feature request
+description: Suggest a change to Window Dock Renewed.
+title: "[Feature] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do in OBS?
+      description: Describe the app and the step that gets in your way. Leave out private information.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: How would you like it to work?
+    validations:
+      required: true
+  - type: textarea
+    id: workaround
+    attributes:
+      label: What do you do today?

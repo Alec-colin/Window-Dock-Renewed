@@ -1,0 +1,59 @@
+name: Windows build and installer tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - obs: '32.0.4'
+            sha256: fd367a7f156319426f1a600720c1288ad0011da168dff41e0f94dbb18cc1dc0f
+          - obs: '33.0.3'
+            sha256: 18a68c325adbda6f6082d5281021a8d1e35a6432842800618e8690b71925c107
+    name: OBS ${{ matrix.obs }} x64
+    defaults:
+      run:
+        shell: powershell
+    env:
+      OBS_ROOT: ${{ github.workspace }}\.build\obs
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Download and verify OBS
+        env:
+          OBS_VERSION: ${{ matrix.obs }}
+          EXPECTED_HASH: ${{ matrix.sha256 }}
+        run: |
+          $zip = Join-Path $env:RUNNER_TEMP 'obs.zip'
+          $url = "https://github.com/obsproject/obs-studio/releases/download/$env:OBS_VERSION/OBS-Studio-$env:OBS_VERSION-Windows-x64.zip"
+          curl.exe -fsSL --retry 3 -o $zip $url
+          if ($LASTEXITCODE -or (Get-FileHash $zip).Hash -ne $env:EXPECTED_HASH) { throw 'OBS download failed verification' }
+          New-Item -ItemType Directory -Path $env:OBS_ROOT -Force | Out-Null
+          tar.exe -xf $zip -C $env:OBS_ROOT
+          if ($LASTEXITCODE -or !(Test-Path "$env:OBS_ROOT\bin\64bit\obs64.exe")) { throw 'OBS extraction failed' }
+      - name: Build the plugin
+        run: .\build.ps1 -ObsRoot $env:OBS_ROOT -Download
+      - name: Test install, migration and removal
+        run: .\tests\test-setup.ps1 -ObsRoot $env:OBS_ROOT
+      - name: Package and verify both archives
+        run: |
+          .\package.ps1
+          $version = (Get-Content VERSION -Raw).Trim()
+          foreach ($kind in 'source','win64') {
+            $file = "window-dock-renewed-$kind-$version.zip"
+            $digest = (Get-FileHash "dist\$file").Hash
+            if ("$digest  $file" -notin (Get-Content dist\SHA256SUMS.txt)) { throw "Checksum mismatch for $file" }
+          }
