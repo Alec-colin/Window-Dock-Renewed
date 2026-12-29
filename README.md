@@ -12,6 +12,16 @@
 
 > [!WARNING]
 > This plugin was developed with the help of AI. Please review the [source code](src/) before installing it.
+<details>
+<summary><strong>⚠️ How AI was used</strong></summary>
+
+- **Original project** — This plugin builds on [OVERKLOC’s Window Dock](https://github.com/OVERKLOC/window-dock).
+- **Plugin code** — OpenAI Codex wrote and revised parts of the new C++ code for docking, window matching and reconnection.
+- **Other AI contributions** — Codex helped with automated tests.
+
+Automated tests used sample windows and temporary OBS profiles. [Review the source](src/) and test your apps before going live.
+
+</details>
 
 ## Install
 
