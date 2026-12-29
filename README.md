@@ -4,6 +4,9 @@
 
 Bring desktop windows into OBS as interactive docks. Keep Streamer.bot Chat and Event Feed next to your preview, resize them with the OBS layout, and type directly into the dock. The plugin adds no scene source.
 
+> [!WARNING]
+> This plugin was developed with the help of AI. Please review the [source code](src/) before installing it.
+
 ![Window Dock Renewed showing the window picker in OBS](docs/images/window-dock.png)
 
 ## Install
@@ -13,6 +16,8 @@ Bring desktop windows into OBS as interactive docks. Keep Streamer.bot Chat and 
 3. Choose your OBS folder. Start OBS and open **Tools → Window Dock Renewed**.
 
 For portable OBS, manual installation, upgrades and removal, see the [installation guide](installer/INSTALL.md).
+
+The Windows build is unsigned. Save your work and test each app before going live. Some applications restrict embedding or resizing. A stalled app can delay OBS shutdown.
 
 ## Create a dock
 
@@ -27,9 +32,6 @@ Open the window in its own application. In **New dock**, select the window, choo
 | Switch between layouts | **Profiles → Save as** and **Apply** |
 
 The [user guide](docs/guide.md) covers hotkeys, import and export, startup, matching rules and recovery.
-
-> [!WARNING]
-> Developed with AI assistance. The Windows build is unsigned. Save your work and test each app before going live. Some applications restrict embedding or resizing. A stalled app can delay OBS shutdown.
 
 ## Build
 
