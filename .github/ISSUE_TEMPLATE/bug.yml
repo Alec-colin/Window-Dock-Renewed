@@ -1,0 +1,51 @@
+name: Bug report
+description: Tell us how to reproduce a dock, installer or OBS problem.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public. Remove usernames, private chat, paths, window titles and stream keys from screenshots and logs. For a security concern, read [SECURITY.md](https://github.com/Alec-colin/Window-Dock-Renewed/blob/main/SECURITY.md) first.
+  - type: input
+    id: versions
+    attributes:
+      label: Plugin, OBS and Windows versions
+      placeholder: "Window Dock Renewed 1.0.0, OBS 33.0.3, Windows 11 24H2"
+    validations:
+      required: true
+  - type: dropdown
+    id: setup
+    attributes:
+      label: OBS installation
+      options:
+        - Standard
+        - Portable
+        - Unsure
+    validations:
+      required: true
+  - type: input
+    id: application
+    attributes:
+      label: Application and window
+      description: Include the app version or enter “installer” if no window is involved.
+      placeholder: Streamer.bot Chat
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the reconnect rule and any relevant dock options.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Compatibility check or error message
+      description: Include the relevant lines only. For sizing problems, include each monitor’s scaling percentage.

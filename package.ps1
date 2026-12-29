@@ -20,7 +20,7 @@ if (!(Test-Path -LiteralPath "$release\$dll" -PathType Leaf)) {throw "Missing $d
 # Only publish the files needed to build, test, document or install Window Dock Renewed.
 $source = @(
     '.clang-format', '.gitattributes', '.gitignore', 'LICENSE', 'README.md', 'VERSION',
-    'build.ps1', 'package.ps1',
+    'build.ps1', 'package.ps1', 'CHANGELOG.md', 'CONTRIBUTING.md', 'SECURITY.md',
     'src/common.hpp', 'src/dock-actions.hpp', 'src/dock-tools.hpp', 'src/windows.hpp',
     'src/window-dock-renewed.cpp',
     'installer/install.cmd', 'installer/uninstall.cmd', 'installer/setup.ps1', 'installer/INSTALL.md',

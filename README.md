@@ -63,6 +63,10 @@ The build verifies the pinned OBS and Qt downloads and writes the DLL to `.build
 
 </details>
 
+## Feedback
+
+[Report a bug or request a feature](https://github.com/Alec-colin/Window-Dock-Renewed/issues/new/choose) · [Changelog](CHANGELOG.md) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
+
 ## Credits
 
 Window Dock Renewed includes code from [Window Dock](https://github.com/OVERKLOC/window-dock) by **OVERKLOC**. Alec-colin and contributors modified the docking, reconnect, profile and installation code on December 29, 2026. This is an independent community plugin for OBS Studio.
